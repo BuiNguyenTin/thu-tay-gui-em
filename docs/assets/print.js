@@ -39,6 +39,27 @@ else if(motif==='daisy'||motif==='bouquet'){
  disk(208,137,60,paper);for(const [x,y] of [[100,218],[160,263],[254,230]]){line(x,24,x,y-20,accent);ellipse(x,y,22,30,0,accent);ellipse(x,y,8,28,0,paper);line(x,y+25,x,y+40,paper,3)}
 }else if(motif==='cups'){
  for(const [x,y,c] of [[103,199,paper],[184,164,accent]]){ctx.strokeStyle=c;ctx.lineWidth=6;ctx.beginPath();ctx.arc(x+61,y+17,15,0,2*Math.PI);ctx.stroke();ctx.fillStyle=c;ctx.fillRect(x,y,61,23);ellipse(x+30,y+20,30,24,0,c);ellipse(x+30,y,30,6,0,ink);line(x-7,y+50,x+68,y+50,c,3)}
+}else if(motif==='fireworks'){
+ for(const [x,y,r,color] of [[122,158,62,paper],[230,130,42,accent],[212,248,53,paper]]){
+  for(let i=0;i<16;i++){
+   const a=i*Math.PI/8, dx=Math.cos(a), dy=Math.sin(a);
+   line(x+dx*r*.32,y+dy*r*.32,x+dx*r*.8,y+dy*r*.8,color,2);
+   disk(x+dx*r,y+dy*r,2.8,color);
+  }
+  star(x,y,9,accent);
+ }
+}else if(motif==='apricot'){
+ line(82,310,174,220,paper,7);
+ line(174,220,236,110,paper,5);
+ line(144,250,119,170,paper,3);
+ line(185,200,271,164,paper,3);
+ for(const [x,y,r] of [[121,172,15],[139,218,12],[177,215,17],[205,160,12],[237,109,16],[256,170,14],[225,183,11]]){
+  for(let i=0;i<5;i++){
+   const a=i*Math.PI*2/5;
+   disk(x+r*.65*Math.cos(a),y+r*.65*Math.sin(a),r*.53,accent);
+  }
+  disk(x,y,r*.25,paper);
+ }
 }else if(motif==='book'){
  poly([[76,152],[125,144],[180,166],[180,279],[125,257],[76,262]],paper);poly([[185,166],[231,141],[283,147],[283,255],[240,252],[185,279]],accent);
  for(let i=0;i<5;i++){line(92,169+i*16,157,180+i*16,ink,1);line(202,177+i*16,265,160+i*16,ink,1)}
