@@ -187,3 +187,11 @@ summary:focus-visible { outline:3px solid var(--accent); outline-offset:4px; }
 @keyframes flame-sway { from { rotate:-9deg; } to { rotate:9deg; scale:.95 1.08; } }
 @keyframes flame-out { from { opacity:1; } 55% { opacity:.8; transform:skewX(25deg) scale(.75,1.1); } to { opacity:0; transform:scale(.2); } }
 @keyframes candle-smoke { 0% { opacity:0; } 25% { opacity:.7; } 100% { opacity:0; translate:.45rem -1.3rem; scale:1.5; } }
+
+.sound-toggle {
+  font:inherit; color:inherit; background:transparent; cursor:pointer;
+  border:1px solid currentColor; border-radius:2rem; padding:.4em .85em;
+  min-height:2.75rem;
+}
+.sound-toggle:focus-visible { outline:2px solid currentColor; outline-offset:3px; }
+.sound audio[controls] { max-width:100%; width:14rem; vertical-align:middle; }
