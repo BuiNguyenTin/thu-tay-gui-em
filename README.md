@@ -2,6 +2,21 @@
 
 [Bảng 22 thiệp theo ngày gửi](#lich-thiep) có ba đường dẫn cho mỗi dịp. **Mở thiệp** là link để gửi cho người yêu. **Thư mục** là nơi tải ảnh và nhạc lên. **Sửa HTML** mở thẳng tệp cần chỉnh trên GitHub.
 
+## Website mẫu để làm thiệp mới
+
+[Mở thư viện bốn mẫu](https://buinguyentin.github.io/thu-tay-gui-em/mau/). Mỗi thư mục dưới đây là một website độc lập, có sẵn ảnh, lời nhắn và trình phát.
+
+| Dịp | Kiểu media | Link xem | Tệp để sao chép |
+|---|---|---|---|
+| Sinh nhật | Spotify | [Mở mẫu](https://buinguyentin.github.io/thu-tay-gui-em/mau/sinh-nhat-spotify/) | [Thư mục mẫu](docs/mau/sinh-nhat-spotify/) |
+| Giáng sinh | YouTube | [Mở mẫu](https://buinguyentin.github.io/thu-tay-gui-em/mau/giang-sinh-youtube/) | [Thư mục mẫu](docs/mau/giang-sinh-youtube/) |
+| Ngày kỷ niệm | Video MP4 | [Mở mẫu](https://buinguyentin.github.io/thu-tay-gui-em/mau/ky-niem-video/) | [Thư mục mẫu](docs/mau/ky-niem-video/) |
+| Trung thu | Nhạc MP3 hoặc M4A | [Mở mẫu](https://buinguyentin.github.io/thu-tay-gui-em/mau/trung-thu-nhac-rieng/) | [Thư mục mẫu](docs/mau/trung-thu-nhac-rieng/) |
+
+Để tạo thiệp mới, sao chép toàn bộ thư mục của một mẫu vào một thư mục mới dưới `docs/`, ví dụ `docs/gui-em/`. Mở `index.html` và tìm `NỘI DUNG THƯ`, `THAY ẢNH`, `THAY MEDIA`. Với Spotify hoặc YouTube, thay mã bài hát hoặc video ở cả trình phát và liên kết bên dưới. Với MP4, MP3 hoặc M4A, đặt tệp vào cùng thư mục rồi sửa `src` cho khớp. Nhớ cập nhật ảnh bìa `poster` nếu đổi tên ảnh của mẫu video.
+
+Sau khi lưu các tệp lên nhánh `main` và GitHub Pages triển khai xong, đường dẫn có dạng `https://buinguyentin.github.io/thu-tay-gui-em/gui-em/`, trong đó `gui-em` là tên thư mục bạn vừa tạo.
+
 ## Thay ảnh
 
 1. Mở **Thư mục** của đúng ngày trong bảng. Các khung ảnh dùng tệp `anh-1.jpg`, `anh-2.jpg` hoặc `anh-3.jpg`. Chọn một tệp trên GitHub để xem ảnh mẫu và nhận ra khung muốn thay.
