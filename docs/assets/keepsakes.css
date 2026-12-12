@@ -127,3 +127,63 @@ summary:focus-visible { outline:3px solid var(--accent); outline-offset:4px; }
   .notebook .gallery { grid-area:2/2/4/3; }
   .notebook.later .gallery { grid-template-columns:1fr; width:78%; justify-self:center; }
 }
+
+/* Each animation is finite. The native disclosure works with or without motion. */
+@media (prefers-reduced-motion: no-preference) {
+  details[open] .note { animation:letter-rise .45s ease-out; }
+  .photo:nth-child(2) { --delay:.13s; }
+  .photo:nth-child(3) { --delay:.26s; }
+
+  .cinema .photo { animation:film-frame .85s ease-out var(--delay,0s) backwards; }
+  .cinema:has(details[open]) .signature { animation:credits-rise .9s ease-out; }
+  .christmas h1::before { animation:star-shine 1.4s ease-in-out 2; }
+  .christmas:has(details[open]) .photo { animation:star-shine 1.15s ease-in-out; }
+
+  .newyear:has(details[open]) .year, .notebook details[open] .note {
+    transform-origin:top left;
+    animation:paper-turn .65s ease-out;
+  }
+  .tet details[open] .note { animation:from-pocket .6s ease-out; }
+  .valentine summary::after {
+    content:""; display:inline-block; position:relative; margin-left:.7em;
+    width:1.25em; height:.8em; border:1px solid currentColor; border-radius:.1em;
+    background:linear-gradient(32deg,transparent 48%,currentColor 49% 52%,transparent 53%) left top/51% 66% no-repeat,
+               linear-gradient(-32deg,transparent 48%,currentColor 49% 52%,transparent 53%) right top/51% 66% no-repeat;
+  }
+  .valentine details[open] summary::after { animation:envelope-lift .6s ease-out; }
+  .valentine details[open] .note { animation:from-pocket .55s ease-out; }
+  .valentine details[open] .photo { animation:letter-rise .7s ease-out .13s backwards; }
+
+  .botanical:has(details[open]) .photo { transform-origin:bottom center; animation:flower-sway 1.25s ease-in-out var(--delay,0s); }
+  .exhibition:has(details[open]) .photo { transform-origin:top center; animation:frame-settle 1s ease-out var(--delay,0s); }
+  .ticket details[open] summary { animation:ticket-punch .42s ease-out; }
+  .moon .photo { animation:moonrise 1.2s ease-out var(--delay,0s) backwards; }
+  .moon:has(details[open]) .photo { animation:moon-glow 1.4s ease-in-out var(--delay,0s); }
+
+  .birthday .candles i::before {
+    transform-origin:bottom center;
+    animation:flame-sway .7s ease-in-out 4 alternate;
+  }
+  .birthday .candles i:nth-child(even)::before { animation-delay:-.3s; }
+  .birthday:has(details[open]) .candles i::before { animation:flame-out .32s ease-out both; }
+  .birthday:has(details[open]) .candles i::after {
+    content:""; position:absolute; left:0; top:-.8rem; width:.42rem; height:.85rem;
+    border-left:2px solid #877780; border-radius:50%; opacity:0;
+    animation:candle-smoke .95s ease-out .18s;
+  }
+}
+@keyframes letter-rise { from { opacity:.2; translate:0 .55rem; } }
+@keyframes film-frame { from { opacity:.15; clip-path:inset(0 100% 0 0); } to { opacity:1; clip-path:inset(0); } }
+@keyframes credits-rise { from { opacity:0; translate:0 1rem; } }
+@keyframes star-shine { 50% { filter:brightness(1.22) drop-shadow(0 0 .45rem #f5d09088); } }
+@keyframes paper-turn { from { opacity:.3; transform:perspective(38rem) rotateX(-32deg); } }
+@keyframes from-pocket { from { opacity:.2; clip-path:inset(0 0 75%); translate:0 .7rem; } to { clip-path:inset(0); } }
+@keyframes envelope-lift { 45% { translate:0 -.35em; rotate:-12deg; } }
+@keyframes flower-sway { 28% { rotate:-3deg; } 68% { rotate:1.8deg; } }
+@keyframes frame-settle { 24% { rotate:2.5deg; } 56% { rotate:-1.8deg; } 78% { rotate:1deg; } }
+@keyframes ticket-punch { 35% { transform:scale(.94) rotate(-1deg); } 72% { transform:scale(1.025); } }
+@keyframes moonrise { from { opacity:.25; translate:0 1.2rem; } }
+@keyframes moon-glow { 50% { box-shadow:0 0 3rem #f2d59b88; } }
+@keyframes flame-sway { from { rotate:-9deg; } to { rotate:9deg; scale:.95 1.08; } }
+@keyframes flame-out { from { opacity:1; } 55% { opacity:.8; transform:skewX(25deg) scale(.75,1.1); } to { opacity:0; transform:scale(.2); } }
+@keyframes candle-smoke { 0% { opacity:0; } 25% { opacity:.7; } 100% { opacity:0; translate:.45rem -1.3rem; scale:1.5; } }
